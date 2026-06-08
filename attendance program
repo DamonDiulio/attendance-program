@@ -1,0 +1,138 @@
+#include <iostream>
+#include <string>
+#include <fstream>
+#include <vector>
+
+using namespace std;
+
+// Function prototypes
+void showHeader();
+string inputDate();
+int attendanceChoice();
+void recordStudents(vector<string>& studentList, vector<string>& statusList, ofstream& outputFile);
+void printResults(vector<string>& studentList, vector<string>& statusList);
+
+int main()
+{
+    vector<string> studentList = {
+        "Envy",
+        "Ilyas",
+        "Damon",
+        "Hamir",
+        "Anthony",
+        "Bode",
+        "George",
+        "Jordan",
+        "Christopher",
+        "Caleb",
+        "Seth",
+        "Tiahna",
+        "Bailin",
+        "Elijah",
+        "Connor"
+    };
+
+    vector<string> statusList;
+
+    showHeader();
+
+    string currentDate = inputDate();
+
+    ofstream outputFile(currentDate + ".txt");
+
+    recordStudents(studentList, statusList, outputFile);
+
+    printResults(studentList, statusList);
+
+    outputFile.close();
+
+    return 0;
+}
+
+// Displays the title screen
+void showHeader()
+{
+    cout << "-----------------------------------" << endl;
+    cout << "|                                 |" << endl;
+    cout << "|      Attendance Program         |" << endl;
+    cout << "|                                 |" << endl;
+    cout << "-----------------------------------" << endl;
+    cout << endl;
+}
+
+// Gets the date from the user
+string inputDate()
+{
+    string enteredDate;
+
+    cout << "Enter date as month-day-year\n";
+    cin >> enteredDate;
+
+    while (enteredDate.find('/') != string::npos)
+    {
+        cout << "Invalid input. Do not use slashes.\n";
+        cout << "Enter date as month-day-year\n";
+        cin >> enteredDate;
+    }
+
+    return enteredDate;
+}
+
+// Checks that the attendance option is valid
+int attendanceChoice()
+{
+    int selection = 0;
+
+    cin >> selection;
+
+    while (!cin || selection < 1 || selection > 2)
+    {
+        cout << "Invalid input. Enter 1 for Yes or 2 for No: ";
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cin >> selection;
+    }
+
+    return selection;
+}
+
+// Loops through students and stores attendance data
+void recordStudents(vector<string>& studentList, vector<string>& statusList, ofstream& outputFile)
+{
+    for (int index = 0; index < studentList.size(); index++)
+    {
+        cout << "\n-----------------------------------" << endl;
+        cout << "Is " << studentList[index] << " present?" << endl;
+        cout << "1 - Yes" << endl;
+        cout << "2 - No" << endl;
+        cout << "Enter choice (1-2): ";
+
+        int response = attendanceChoice();
+
+        if (response == 1)
+        {
+            outputFile << studentList[index] << ", attendance: present\n" << endl;
+            statusList.push_back(", attendance: present");
+        }
+        else
+        {
+            outputFile << studentList[index] << ", attendance: absent\n" << endl;
+            statusList.push_back(", attendance: absent");
+        }
+    }
+}
+
+// Shows attendance summary on screen
+void printResults(vector<string>& studentList, vector<string>& statusList)
+{
+    cout << "\n===================================" << endl;
+    cout << "       ATTENDANCE RESULTS" << endl;
+    cout << "===================================" << endl;
+
+    for (int index = 0; index < studentList.size(); index++)
+    {
+        cout << studentList[index] << statusList[index] << endl << endl;
+    }
+
+    cout << "===================================" << endl;
+}
